@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpona Motors (alopnamotors.com) – মোটরসাইকেল পার্টস ও ইঞ্জিন অয়েল</title>
+  <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: '#14294A',
+            cobalt: '#0D5C9A',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; background-color: #f4f6f9; color: #0f172a; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-printable, #receipt-printable * { visibility: visible; }
+      #receipt-printable { position: fixed; left: 0; top: 0; width: 100%; background: white; padding: 20px; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+  <!-- Toast Notification Box -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#14294A] to-[#0D5C9A] p-2 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="metalGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="27" stroke="url(#metalGrad)" stroke-width="3.5" stroke-dasharray="10 4"/>
+            <path d="M18 44L32 16L46 44H39L32 29L25 44H18Z" fill="url(#metalGrad)"/>
+            <path d="M23 37H41" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="header-brand-title" class="text-xl sm:text-2xl font-bold text-[#14294A] leading-tight tracking-tight">Alpona Motors</h1>
+          <p id="header-brand-sub" class="text-xs sm:text-sm text-slate-500 font-medium">মোটরসাইকেল পার্টস ও ইঞ্জিন অয়েল</p>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAdminModal()" id="admin-nav-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#14294A] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
+          <svg class="w-4 h-4 text-[#0D5C9A]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span id="admin-btn-label">অ্যাডমিন লগইন</span>
+        </button>
+
+        <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#14294A] to-[#0D5C9A] hover:opacity-95 shadow-md transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">কার্ট</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-amber-400 text-[#14294A] rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#14294A] via-[#103866] to-[#0D5C9A] text-white">
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" viewBox="0 0 800 400" fill="none">
+        <circle cx="700" cy="80" r="220" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>
+        <circle cx="700" cy="80" r="150" stroke="white" stroke-width="1.5"/>
+        <circle cx="100" cy="360" r="180" stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold text-sky-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>১০০% জেনুইন মোটরসাইকেল পার্টস ও ইঞ্জিন অয়েল — যশোর</span>
+        </div>
+        <h2 id="hero-title-text" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          আল্পনা মোটরস — মোটরসাইকেল পার্টস ও ইঞ্জিন অয়েল
+        </h2>
+        <p id="hero-desc-text" class="text-base sm:text-lg text-sky-100/90 max-w-2xl leading-relaxed">
+          বাইকের সর্বোচ্চ পারফরম্যান্স ও দীর্ঘস্থায়ী সুরক্ষার জন্য আসল মোবিল (ইঞ্জিন অয়েল), ব্রেক প্যাড, চেইন স্প্রোকেট, ফিল্টার ও স্পার্ক প্লাগ এখন অর্ডার করুন ঘরে বসেই।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="#catalog-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#14294A] font-bold text-base shadow-lg transition transform hover:-translate-y-0.5">
+            <span>পণ্যসমূহ দেখুন</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#delivery-footer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base transition">
+            <span>ডেলিভারি জোন ও চার্জ</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Right Feature Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <span class="text-sm font-bold uppercase tracking-wider text-amber-300">দ্রুত হোম ডেলিভারি সুবিধা</span>
+            <span class="text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full font-semibold">Cash on Delivery</span>
+          </div>
+          <ul class="space-y-3 text-sm sm:text-base">
+            <li class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl">
+              <span>যশোর ও খুলনা বিভাগ</span>
+              <span class="font-bold text-amber-300" id="hero-rate-khulna">৳100</span>
+            </li>
+            <li class="flex items-center justify-between bg-white/5 px-3.5 py-2.5 rounded-xl">
+              <span>সারা বাংলাদেশ কুরিয়ার ডেলিভারি</span>
+              <span class="font-bold text-amber-300" id="hero-rate-other">৳150</span>
+            </li>
+          </ul>
+          <p class="text-xs text-sky-200/90 text-center pt-1">
+            অর্ডার কনফার্ম করার পর ১–৪ কার্যদিবসের মধ্যে ডেলিভারি সম্পন্ন করা হয়।
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#14294A]">আমাদের পণ্যসমূহ</h3>
+        <p class="text-sm text-slate-500 mt-0.5">ক্যাটাগরি নির্বাচন করুন অথবা বাইকের মডেল ও পার্টসের নাম লিখে খুঁজুন</p>
+      </div>
+      <div class="relative w-full md:w-80">
+        <input type="text" id="search-input" oninput="renderProducts()" placeholder="মোবিল, ব্রেক প্যাড, স্প্রোকেট খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A] focus:border-transparent shadow-sm" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
+
+    <!-- Product Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <p class="text-lg font-bold text-slate-700">দুঃখিত, কোনো পণ্য পাওয়া যায়নি!</p>
+      <p class="text-sm text-slate-500 mt-1">অন্য ক্যাটাগরি নির্বাচন করুন অথবা সার্চ শব্দ পরিবর্তন করে দেখুন।</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-[#0D5C9A] text-white text-sm font-semibold hover:bg-[#14294A] transition">সব পণ্য দেখুন</button>
+    </div>
+  </main>
+
+  <!-- Footer: Bottom Delivery Zones, Address & Contacts -->
+  <footer id="delivery-footer" class="bg-[#14294A] text-slate-200 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-10">
+        <div class="text-center mb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">DELIVERY ZONES & RATE</span>
+          <h4 class="text-2xl font-bold text-white mt-1">ডেলিভারি জোন, চার্জ ও সময়কাল</h4>
+          <p class="text-sm text-sky-200/80 mt-1">দেশব্যাপী ক্যাশ অন ডেলিভারিতে পার্টস ও ইঞ্জিন অয়েল পৌঁছে দেওয়া হয়</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <h5 class="font-bold text-white text-base">যশোর ও খুলনা বিভাগ</h5>
+              <p class="text-xs text-slate-300 mt-0.5">দ্রুত কুরিয়ার ও হোম ডেলিভারি (১–২ কার্যদিবস)</p>
+            </div>
+            <span id="footer-rate-khulna" class="text-2xl font-extrabold text-amber-400">৳100</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <h5 class="font-bold text-white text-base">সারা বাংলাদেশ কুরিয়ার ডেলিভারি</h5>
+              <p class="text-xs text-slate-300 mt-0.5">সারা বাংলাদেশ কুরিয়ার ডেলিভারি (২–৪ কার্যদিবস)</p>
+            </div>
+            <span id="footer-rate-other" class="text-2xl font-extrabold text-amber-400">৳150</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-white/10 text-sm">
+        <div>
+          <h5 class="text-lg font-bold text-white mb-2" id="footer-brand-name">আল্পনা মোটরস</h5>
+          <p class="text-slate-300 leading-relaxed">
+            সকল প্রকার মোটরসাইকেলের অরিজিনাল ইঞ্জিন অয়েল (মোবিল) এবং মানসম্মত স্পেয়ার পার্টসের বিশ্বস্ত প্রতিষ্ঠান।
+          </p>
+          <p class="text-xs text-sky-300 mt-2 font-medium">Website: alopnamotors.com</p>
+        </div>
+
+        <div>
+          <h5 class="text-base font-bold text-amber-400 mb-2">শপ ও অফিসের ঠিকানা</h5>
+          <p id="footer-address" class="text-slate-200 leading-relaxed">
+            আর.এন রোড, যশোর সদর, যশোর, বাংলাদেশ
+          </p>
+          <p class="text-xs text-slate-400 mt-2">সকাল ৯:০০ – রাত ৯:০০ (প্রতিদিন খোলা)</p>
+        </div>
+
+        <div>
+          <h5 class="text-base font-bold text-amber-400 mb-2">যোগাযোগ ও WhatsApp</h5>
+          <ul class="space-y-1.5 text-slate-200">
+            <li><span class="text-slate-400">বি.এম রনি:</span> <a href="tel:+8801711767638" class="hover:text-amber-300 font-semibold">+8801711767638</a></li>
+            <li><span class="text-slate-400">এ্যন্টনি দাষ (অপু):</span> <a href="tel:+8801352779676" class="hover:text-amber-300 font-semibold">+8801352779676</a></li>
+            <li><span class="text-slate-400">ইমেইল:</span> <a href="mailto:support@alopnamotors.com" class="hover:text-amber-300">support@alopnamotors.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-slate-400 pt-8 mt-8 border-t border-white/10">
+        © ২০২৬ Alpona Motors (alopnamotors.com) — সর্বস্বত্ব সংরক্ষিত।
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart & COD Checkout Drawer -->
+  <div id="cart-drawer-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 bg-[#14294A] text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <h3 class="text-lg font-bold">আপনার অর্ডার কার্ট</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-lg hover:bg-white/10 transition" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cart-items-list" class="space-y-3"></div>
+
+      <div id="checkout-section" class="hidden space-y-4 pt-4 border-t border-slate-200">
+        <div>
+          <label class="block text-sm font-bold text-[#14294A] mb-1.5">ডেলিভারি জোন নির্বাচন করুন *</label>
+          <select id="delivery-zone-select" onchange="updateCartSummary()" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]">
+            <option value="khulna" selected>যশোর ও খুলনা বিভাগ — ৳100</option>
+            <option value="other">সারা বাংলাদেশ কুরিয়ার ডেলিভারি — ৳150</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>পণ্যের মোট মূল্য:</span>
+            <span id="summary-subtotal" class="font-bold text-slate-900">৳0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>ডেলিভারি চার্জ:</span>
+            <span id="summary-delivery" class="font-bold text-slate-900">৳100</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-[#14294A] pt-2 border-t border-slate-200">
+            <span>সর্বমোট পরিশোধযোগ্য (COD):</span>
+            <span id="summary-total" class="text-[#0D5C9A]">৳100</span>
+          </div>
+        </div>
+
+        <form id="cod-order-form" onsubmit="submitOrder(event)" class="space-y-3">
+          <h4 class="text-sm font-bold text-[#14294A] pt-1">ক্রেতার তথ্য (Cash on Delivery)</h4>
+          <div>
+            <input type="text" id="cust-name" required placeholder="আপনার পূর্ণ নাম *" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]" />
+          </div>
+          <div>
+            <input type="tel" id="cust-phone" required placeholder="মোবাইল নম্বর (যেমন: 017XXXXXXXX) *" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]" />
+          </div>
+          <div>
+            <textarea id="cust-address" rows="2" required placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা (বাসা/রোড, থানা, জেলা) *" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#14294A] to-[#0D5C9A] hover:opacity-95 text-white font-bold text-base shadow-lg transition">
+            অর্ডার কনফার্ম করুন (Cash on Delivery)
+          </button>
+
+          <button type="button" onclick="orderViaWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+            <span>WhatsApp-এ সরাসরি অর্ডার পাঠান</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Order Receipt Modal -->
+  <div id="receipt-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div id="receipt-printable" class="p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">অর্ডার কনফার্ম হয়েছে</span>
+            <h3 class="text-xl font-extrabold text-[#14294A]">Alpona Motors</h3>
+            <p class="text-xs text-slate-500">আর.এন রোড, যশোর সদর, যশোর | +8801711767638</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-500">অর্ডার আইডি</p>
+            <p id="rec-id" class="text-sm font-extrabold text-[#0D5C9A]">#ALM-1001</p>
+            <p id="rec-date" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3.5 text-sm space-y-1">
+          <p><span class="text-slate-500">ক্রেতার নাম:</span> <strong id="rec-name"></strong></p>
+          <p><span class="text-slate-500">মোবাইল:</span> <strong id="rec-phone"></strong></p>
+          <p><span class="text-slate-500">ডেলিভারি জোন:</span> <strong id="rec-zone"></strong></p>
+          <p><span class="text-slate-500">ঠিকানা:</span> <span id="rec-address"></span></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">অর্ডারকৃত পণ্যের বিবরণ</h4>
+          <div id="rec-items" class="divide-y divide-slate-100 border-t border-b border-slate-200 text-sm"></div>
+        </div>
+
+        <div class="space-y-1 text-sm text-right">
+          <p class="text-slate-600">পণ্যের মূল্য: <strong id="rec-sub"></strong></p>
+          <p class="text-slate-600">ডেলিভারি চার্জ: <strong id="rec-del"></strong></p>
+          <p class="text-lg font-extrabold text-[#14294A]">সর্বমোট (Cash on Delivery): <span id="rec-total" class="text-[#0D5C9A]"></span></p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold transition">রিসিট প্রিন্ট করুন</button>
+        <button onclick="closeReceiptModal()" class="px-5 py-2.5 rounded-xl bg-[#14294A] hover:bg-[#0D5C9A] text-white text-sm font-bold transition">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login & Dashboard Modal -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-[60] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-[#14294A] text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-400 text-[#14294A] flex items-center justify-center font-extrabold">A</div>
+          <div>
+            <h3 class="text-lg font-bold">Alpona Motors — অ্যাডমিন প্যানেল</h3>
+            <p class="text-xs text-sky-200">পণ্য যোগ, গ্যালারি ছবি আপলোড ও অর্ডার ব্যবস্থাপনা</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold transition">লগআউট</button>
+          <button onclick="closeAdminModal()" class="p-2 rounded-lg hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- View 1: Admin Login Screen -->
+      <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto w-full space-y-5">
+        <div class="text-center">
+          <h4 class="text-2xl font-bold text-[#14294A]">অ্যাডমিন লগইন</h4>
+          <p class="text-sm text-slate-500 mt-1">স্টোর ম্যানেজ করতে আপনার ইউজারনেম ও পাসওয়ার্ড দিন</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">ইউজারনেম (Username)</label>
+            <input type="text" id="admin-user-input" required placeholder="admin" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">পাসওয়ার্ড (Password)</label>
+            <input type="password" id="admin-pass-input" required placeholder="••••••••" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D5C9A]" />
+          </div>
+          <div id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg">
+            ভুল ইউজারনেম অথবা পাসওয়ার্ড! আবার চেষ্টা করুন।
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#14294A] to-[#0D5C9A] text-white font-bold text-base shadow-md hover:opacity-95 transition">
+            লগইন করুন
+          </button>
+        </form>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 text-center">
+          ডিফল্ট লগইন তথ্য — ইউজারনেম: <strong>admin</strong> | পাসওয়ার্ড: <strong>alpona123</strong>
+        </div>
+      </div>
+
+      <!-- View 2: Admin Dashboard Screen -->
+      <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto flex flex-col">
+        <!-- Admin Navigation Tabs -->
+        <div class="flex border-b border-slate-200 bg-slate-50 px-6 pt-3 gap-2 overflow-x-auto shrink-0">
+          <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-[#0D5C9A] border-t border-l border-r border-slate-200">
+            পণ্য ও গ্যালারি ছবি
+          </button>
+          <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold text-slate-600 hover:text-[#14294A]">
+            কাস্টমার অর্ডার (<span id="admin-order-count">0</span>)
+          </button>
+          <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold text-slate-600 hover:text-[#14294A]">
+            সাইট সেটিংস ও পাসওয়ার্ড
+          </button>
+        </div>
+
+        <!-- Tab 1: Products & Gallery Image Upload -->
+        <div id="admin-tab-products" class="p-6 space-y-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h4 id="product-form-heading" class="text-lg font-bold text-[#14294A] mb-4">নতুন পণ্য যোগ করুন (গ্যালারি থেকে ছবিসহ)</h4>
+            <form id="admin-product-form" onsubmit="saveProductFromAdmin(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="hidden" id="edit-prod-id" value="" />
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">পণ্যের নাম *</label>
+                <input type="text" id="prod-name" required placeholder="যেমন: Motul 7100 10W40 4T Engine Oil" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ক্যাটাগরি নির্বাচন করুন *</label>
+                <select id="prod-category" required class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                  <option value="engine-oil">ইঞ্জিন অয়েল (মোবিল)</option>
+                  <option value="brake-clutch">ব্রেক ও ক্লাচ</option>
+                  <option value="chain-sprocket">চেইন ও স্প্রোকেট</option>
+                  <option value="filter-plug">ফিল্টার ও স্পার্ক প্লাগ</option>
+                  <option value="battery-light">ব্যাটারি ও লাইট</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">মূল্য (টাকায় ৳) *</label>
+                <input type="number" id="prod-price" required min="1" placeholder="1450" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">গ্রেড / মডেল / বিবরণ *</label>
+                <input type="text" id="prod-desc" required placeholder="যেমন: 100% Synthetic • 1 Litre • JASO MA2" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+
+              <!-- Gallery Photo Upload Input -->
+              <div class="md:col-span-2 bg-white border border-dashed border-cobalt/50 rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div class="w-24 h-24 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
+                  <img id="prod-image-preview" src="" alt="Preview" class="w-full h-full object-contain hidden" />
+                  <span id="prod-preview-placeholder" class="text-xs text-slate-400 text-center px-2">ছবির প্রিভিউ</span>
+                </div>
+                <div class="flex-1 space-y-1.5 text-center sm:text-left">
+                  <label class="block text-sm font-bold text-[#14294A]">মোবাইল বা কম্পিউটার গ্যালারি থেকে ছবি আপলোড করুন</label>
+                  <p class="text-xs text-slate-500">ছবি না দিলে ক্যাটাগরি অনুযায়ী অটোমেটিক পার্টস/মোবিলের ছবি যুক্ত হবে।</p>
+                  <input type="file" id="prod-gallery-input" accept="image/*" onchange="handleGalleryImageSelect(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0D5C9A] file:text-white hover:file:bg-[#14294A] cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="md:col-span-2 flex items-center gap-3 pt-1">
+                <button type="submit" id="save-prod-btn" class="px-6 py-2.5 rounded-xl bg-[#0D5C9A] hover:bg-[#14294A] text-white text-sm font-bold shadow transition">
+                  পণ্য সংরক্ষণ করুন
+                </button>
+                <button type="button" id="cancel-edit-btn" onclick="resetAdminProductForm()" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold transition">
+                  বাতিল করুন
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Products List in Admin -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-base font-bold text-[#14294A]">বর্তমান পণ্যের তালিকা</h4>
+              <button onclick="resetDefaultCatalog()" class="text-xs font-semibold text-rose-600 hover:underline">ডিফল্ট পণ্য রিসেট করুন</button>
+            </div>
+            <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Customer Orders List -->
+        <div id="admin-tab-orders" class="hidden p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold text-[#14294A]">কাস্টমারদের অর্ডার তালিকা</h4>
+            <span class="text-xs text-slate-500">স্ট্যাটাস পরিবর্তন করলে স্বয়ংক্রিয়ভাবে সেভ হবে</span>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab 3: Site Settings & Admin Password -->
+        <div id="admin-tab-settings" class="hidden p-6 space-y-6">
+          <form onsubmit="saveSiteSettings(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+            <h4 class="text-lg font-bold text-[#14294A]">স্টোর ও ডেলিভারি চার্জ সেটিংস</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ব্র্যান্ড নাম</label>
+                <input type="text" id="set-brand-name" required class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">শপের ঠিকানা</label>
+                <input type="text" id="set-address" required class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">যশোর ও খুলনা বিভাগ চার্জ (৳)</label>
+                <input type="number" id="set-rate-khulna" required min="0" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">সারা বাংলাদেশ কুরিয়ার ডেলিভারি চার্জ (৳)</label>
+                <input type="number" id="set-rate-other" required min="0" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">নতুন অ্যাডমিন পাসওয়ার্ড (ঐচ্ছিক)</label>
+                <input type="text" id="set-admin-pass" placeholder="পরিবর্তন করতে চাইলে লিখুন" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#14294A] hover:bg-[#0D5C9A] text-white text-sm font-bold shadow transition">
+              সেটিংস সংরক্ষণ করুন
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'সব পণ্য' },
+      { id: 'engine-oil', label: 'ইঞ্জিন অয়েল (মোবিল)' },
+      { id: 'brake-clutch', label: 'ব্রেক ও ক্লাচ' },
+      { id: 'chain-sprocket', label: 'চেইন ও স্প্রোকেট' },
+      { id: 'filter-plug', label: 'ফিল্টার ও স্পার্ক প্লাগ' },
+      { id: 'battery-light', label: 'ব্যাটারি ও লাইট' },
+    ];
+
+    function makeCategorySvg(categoryId, titleText, accentColor = '#0D5C9A') {
+      const safeTitle = titleText.slice(0, 22);
+      let graphic = '';
+
+      if (categoryId === 'engine-oil') {
+        graphic = `
+          <rect x="78" y="42" width="64" height="104" rx="14" fill="#14294A" stroke="${accentColor}" stroke-width="3"/>
+          <rect x="94" y="24" width="32" height="20" rx="5" fill="#CBD5E1"/>
+          <rect x="86" y="72" width="48" height="44" rx="6" fill="#F8FAFC"/>
+          <path d="M110 80C110 80 101 92 101 98C101 103 105 107 110 107C115 107 119 103 119 98C119 92 110 80 110 80Z" fill="#0D5C9A"/>
+          <circle cx="164" cy="118" r="14" fill="#F59E0B" opacity="0.9"/>
+        `;
+      } else if (categoryId === 'brake-clutch') {
+        graphic = `
+          <path d="M55 78C55 56 80 45 110 45C140 45 165 56 165 78V122C165 140 145 150 110 150C75 150 55 140 55 122V78Z" fill="#1E293B" stroke="${accentColor}" stroke-width="3"/>
+          <rect x="72" y="64" width="76" height="62" rx="10" fill="#475569"/>
+          <circle cx="92" cy="95" r="9" fill="#E2E8F0"/>
+          <circle cx="128" cy="95" r="9" fill="#E2E8F0"/>
+        `;
+      } else if (categoryId === 'chain-sprocket') {
+        graphic = `
+          <circle cx="110" cy="96" r="44" fill="none" stroke="#334155" stroke-width="10" stroke-dasharray="9 5"/>
+          <circle cx="110" cy="96" r="24" fill="#E2E8F0" stroke="#0D5C9A" stroke-width="3"/>
+          <circle cx="110" cy="96" r="9" fill="#14294A"/>
+        `;
+      } else if (categoryId === 'filter-plug') {
+        graphic = `
+          <rect x="96" y="34" width="28" height="18" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="2.5"/>
+          <rect x="90" y="52" width="40" height="36" rx="4" fill="#F8FAFC" stroke="#0D5C9A" stroke-width="2.5"/>
+          <rect x="103" y="88" width="14" height="34" fill="#94A3B8"/>
+          <path d="M110 122V144M110 144H122" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+        `;
+      } else {
+        graphic = `
+          <rect x="62" y="52" width="96" height="86" rx="10" fill="#14294A" stroke="${accentColor}" stroke-width="3"/>
+          <rect x="78" y="38" width="18" height="14" rx="3" fill="#EF4444"/>
+          <rect x="124" y="38" width="18" height="14" rx="3" fill="#0EA5E9"/>
+          <path d="M114 70L96 98H110L106 120L124 92H110L114 70Z" fill="#FBBF24"/>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="220" y2="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#E2E8F0"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="190" rx="14" fill="url(#bgGrad)"/>
+          ${graphic}
+          <rect x="14" y="156" width="192" height="24" rx="6" fill="#14294A" opacity="0.9"/>
+          <text x="110" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">${safeTitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p-1',
+        name: 'Motul 7100 4T 10W-40 Engine Oil (1L)',
+        category: 'engine-oil',
+        price: 1550,
+        desc: '100% Synthetic • Ester Technology • 1 Litre',
+        image: makeCategorySvg('engine-oil', 'MOTUL 7100 10W40', '#0D5C9A')
+      },
+      {
+        id: 'p-2',
+        name: 'Mobil Super Moto 4T 20W-40 (1L)',
+        category: 'engine-oil',
+        price: 890,
+        desc: 'Mineral Engine Oil • Smooth Gear Shift • 1L',
+        image: makeCategorySvg('engine-oil', 'MOBIL SUPER 20W40', '#0284C7')
+      },
+      {
+        id: 'p-3',
+        name: 'Havoline Super 4T 10W-30 (1L)',
+        category: 'engine-oil',
+        price: 940,
+        desc: 'ZoomTech • High Mileage Protection • 1 Litre',
+        image: makeCategorySvg('engine-oil', 'HAVOLINE 10W30', '#1D4ED8')
+      },
+      {
+        id: 'p-4',
+        name: 'Front & Rear Disc Brake Pad Set',
+        category: 'brake-clutch',
+        price: 650,
+        desc: 'High Friction • Low Noise • Pulsar / Apache / FZ',
+        image: makeCategorySvg('brake-clutch', 'DISC BRAKE PAD', '#0D5C9A')
+      },
+      {
+        id: 'p-5',
+        name: 'Heavy Duty Clutch Plate Set',
+        category: 'brake-clutch',
+        price: 1120,
+        desc: 'Heat Resistant • Smooth Power Transfer',
+        image: makeCategorySvg('brake-clutch', 'CLUTCH PLATE SET', '#14294A')
+      },
+      {
+        id: 'p-6',
+        name: 'DID O-Ring Chain & Sprocket Kit',
+        category: 'chain-sprocket',
+        price: 2350,
+        desc: 'High Tensile Steel • Long Life Kit',
+        image: makeCategorySvg('chain-sprocket', 'CHAIN SPROCKET KIT', '#0D5C9A')
+      },
+      {
+        id: 'p-7',
+        name: 'Air Filter & NGK Iridium Spark Plug',
+        category: 'filter-plug',
+        price: 780,
+        desc: 'Better Mileage • Instant Ignition',
+        image: makeCategorySvg('filter-plug', 'FILTER & SPARK PLUG', '#0369A1')
+      },
+      {
+        id: 'p-8',
+        name: '12V 5Ah MF Battery & LED Headlight',
+        category: 'battery-light',
+        price: 1850,
+        desc: 'Maintenance Free • Bright Night Beam',
+        image: makeCategorySvg('battery-light', 'BATTERY & LED LIGHT', '#0D5C9A')
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      brandName: 'Alpona Motors',
+      address: 'আর.এন রোড, যশোর সদর, যশোর, বাংলাদেশ',
+      rates: {
+        khulna: 100,
+        other: 150
+      },
+      adminUser: 'admin',
+      adminPass: 'alpona123'
+    };
+
+    let state = {
+      activeCategory: 'all',
+      products: [],
+      cart: [],
+      orders: [],
+      settings: {
+        ...DEFAULT_SETTINGS,
+        rates: { ...DEFAULT_SETTINGS.rates }
+      },
+      isAdminLoggedIn: false
+    };
+
+    function loadState() {
+      try {
+        const savedProducts = localStorage.getItem('alpona_products_v1');
+        const savedCart = localStorage.getItem('alpona_cart_v1');
+        const savedOrders = localStorage.getItem('alpona_orders_v1');
+        const savedSettings = localStorage.getItem('alpona_settings_v1');
+
+        state.products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+        state.cart = savedCart ? JSON.parse(savedCart) : [];
+        state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+        if (savedSettings) {
+          const parsed = JSON.parse(savedSettings);
+          state.settings = {
+            ...DEFAULT_SETTINGS,
+            ...parsed,
+            rates: {
+              khulna: parsed.rates?.khulna ?? DEFAULT_SETTINGS.rates.khulna,
+              other: parsed.rates?.other ?? DEFAULT_SETTINGS.rates.other
+            }
+          };
+        }
+      } catch (e) {
+        state.products = [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem('alpona_products_v1', JSON.stringify(state.products));
+      localStorage.setItem('alpona_cart_v1', JSON.stringify(state.cart));
+      localStorage.setItem('alpona_orders_v1', JSON.stringify(state.orders));
+      localStorage.setItem('alpona_settings_v1', JSON.stringify(state.settings));
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : 'bg-[#14294A]';
+      toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 border border-white/15`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function formatBDT(amount) {
+      return '৳' + Number(amount || 0).toLocaleString('en-US');
+    }
+
+    function applySettingsUI() {
+      const s = state.settings;
+      document.getElementById('header-brand-title').textContent = s.brandName;
+      document.getElementById('hero-title-text').textContent = `${s.brandName} — মোটরসাইকেল পার্টস ও ইঞ্জিন অয়েল`;
+      document.getElementById('footer-brand-name').textContent = s.brandName;
+      document.getElementById('footer-address').textContent = s.address;
+
+      document.getElementById('hero-rate-khulna').textContent = formatBDT(s.rates.khulna);
+      document.getElementById('hero-rate-other').textContent = formatBDT(s.rates.other);
+
+      document.getElementById('footer-rate-khulna').textContent = formatBDT(s.rates.khulna);
+      document.getElementById('footer-rate-other').textContent = formatBDT(s.rates.other);
+
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      if (zoneSelect) {
+        const currentVal = zoneSelect.value === 'other' ? 'other' : 'khulna';
+        zoneSelect.innerHTML = `
+          <option value="khulna">যশোর ও খুলনা বিভাগ — ${formatBDT(s.rates.khulna)}</option>
+          <option value="other">সারা বাংলাদেশ কুরিয়ার ডেলিভারি — ${formatBDT(s.rates.other)}</option>
+        `;
+        zoneSelect.value = currentVal;
+      }
+
+      document.getElementById('set-brand-name').value = s.brandName;
+      document.getElementById('set-address').value = s.address;
+      document.getElementById('set-rate-khulna').value = s.rates.khulna;
+      document.getElementById('set-rate-other').value = s.rates.other;
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition ${
+            active
+              ? 'bg-[#14294A] text-white shadow-md'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+          }">${cat.label}</button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.activeCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.activeCategory = 'all';
+      document.getElementById('search-input').value = '';
+      renderCategories();
+      renderProducts();
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : 'পার্টস';
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+
+      const filtered = state.products.filter(p => {
+        const matchesCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+        const matchesQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          getCategoryLabel(p.category).toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(prod => `
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col group">
+          <div class="relative bg-slate-100 h-48 flex items-center justify-center p-4 overflow-hidden">
+            <img src="${prod.image}" alt="${prod.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-bold text-[#14294A] border border-slate-200 shadow-2xs">
+              ${getCategoryLabel(prod.category)}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-bold text-[#14294A] text-base leading-snug line-clamp-2">${prod.name}</h4>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${prod.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-lg font-extrabold text-[#0D5C9A]">${formatBDT(prod.price)}</span>
+              <button onclick="addToCart('${prod.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#14294A] hover:bg-[#0D5C9A] text-white text-xs font-bold shadow-xs transition active:scale-95">
+                <span>কার্টে যোগ করুন</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+      }
+      saveState();
+      updateCartUI();
+      showToast(`"${prod.name}" কার্টে যুক্ত হয়েছে`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveState();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.id !== productId);
+      saveState();
+      updateCartUI();
+    }
+
+    function getSelectedDeliveryCharge() {
+      const zone = document.getElementById('delivery-zone-select').value === 'other' ? 'other' : 'khulna';
+      return Number(state.settings.rates[zone] ?? 100);
+    }
+
+    function getSelectedZoneName() {
+      const zone = document.getElementById('delivery-zone-select').value === 'other' ? 'other' : 'khulna';
+      if (zone === 'other') return 'সারা বাংলাদেশ কুরিয়ার ডেলিভারি';
+      return 'যশোর ও খুলনা বিভাগ';
+    }
+
+    function updateCartSummary() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const delivery = state.cart.length > 0 ? getSelectedDeliveryCharge() : 0;
+      const total = subtotal + delivery;
+
+      document.getElementById('summary-subtotal').textContent = formatBDT(subtotal);
+      document.getElementById('summary-delivery').textContent = formatBDT(delivery);
+      document.getElementById('summary-total').textContent = formatBDT(total);
+    }
+
+    function updateCartUI() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const listEl = document.getElementById('cart-items-list');
+      const checkoutEl = document.getElementById('checkout-section');
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 text-slate-500 space-y-2">
+            <p class="font-bold text-slate-700">আপনার কার্ট বর্তমানে খালি</p>
+            <p class="text-xs">পছন্দের ইঞ্জিন অয়েল বা পার্টস কার্টে যোগ করুন।</p>
+          </div>
+        `;
+        checkoutEl.classList.add('hidden');
+        return;
+      }
+
+      checkoutEl.classList.remove('hidden');
+      listEl.innerHTML = state.cart.map(item => `
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-contain bg-white border border-slate-100 p-1 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h5 class="text-sm font-bold text-[#14294A] truncate">${item.name}</h5>
+            <p class="text-xs font-bold text-[#0D5C9A] mt-0.5">${formatBDT(item.price)} × ${item.qty} = ${formatBDT(item.price * item.qty)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-white border border-slate-300 text-xs font-extrabold hover:bg-slate-100">-</button>
+              <span class="text-xs font-bold px-1">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-white border border-slate-300 text-xs font-extrabold hover:bg-slate-100">+</button>
+              <button onclick="removeFromCart('${item.id}')" class="ml-auto text-xs text-rose-600 hover:underline font-semibold">সরান</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateCartSummary();
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        updateCartUI();
+        overlay.classList.remove('hidden');
+        setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (state.cart.length === 0) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const zoneName = getSelectedZoneName();
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = getSelectedDeliveryCharge();
+      const total = subtotal + delivery;
+      const orderId = '#ALM-' + Math.floor(1000 + Math.random() * 9000);
+      const dateStr = new Date().toLocaleString('bn-BD');
+
+      const orderRecord = {
+        id: orderId,
+        date: dateStr,
+        customer: { name, phone, address, zone: zoneName },
+        items: [...state.cart],
+        subtotal,
+        delivery,
+        total,
+        status: 'নতুন অর্ডার'
+      };
+
+      state.orders.unshift(orderRecord);
+      state.cart = [];
+      saveState();
+      updateCartUI();
+      toggleCartDrawer(false);
+      document.getElementById('cod-order-form').reset();
+
+      openReceiptModal(orderRecord);
+      renderAdminOrders();
+    }
+
+    function orderViaWhatsApp() {
+      if (state.cart.length === 0) {
+        showToast('আগে কার্টে পণ্য যোগ করুন', 'error');
+        return;
+      }
+      const name = document.getElementById('cust-name').value.trim() || 'কাস্টমার';
+      const phone = document.getElementById('cust-phone').value.trim() || 'উল্লেখ নেই';
+      const address = document.getElementById('cust-address').value.trim() || 'উল্লেখ নেই';
+      const zoneName = getSelectedZoneName();
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = getSelectedDeliveryCharge();
+      const total = subtotal + delivery;
+
+      const itemsLines = state.cart.map(i => `• ${i.name} (${i.qty}x) = ৳${i.price * i.qty}`).join('\n');
+      const msg = `*Alpona Motors — নতুন অর্ডার*\n\nনাম: ${name}\nফোন: ${phone}\nজোন: ${zoneName}\nঠিকানা: ${address}\n\n*পণ্যসমূহ:*\n${itemsLines}\n\nসাবটোটাল: ৳${subtotal}\nডেলিভারি চার্জ: ৳${delivery}\n*সর্বমোট (COD): ৳${total}*`;
+
+      const waUrl = `https://wa.me/8801711767638?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function openReceiptModal(order) {
+      document.getElementById('rec-id').textContent = order.id;
+      document.getElementById('rec-date').textContent = order.date;
+      document.getElementById('rec-name').textContent = order.customer.name;
+      document.getElementById('rec-phone').textContent = order.customer.phone;
+      document.getElementById('rec-zone').textContent = order.customer.zone;
+      document.getElementById('rec-address').textContent = order.customer.address;
+
+      document.getElementById('rec-items').innerHTML = order.items.map(i => `
+        <div class="py-2 flex justify-between items-center">
+          <span>${i.name} <strong class="text-slate-500">× ${i.qty}</strong></span>
+          <span class="font-bold">${formatBDT(i.price * i.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('rec-sub').textContent = formatBDT(order.subtotal);
+      document.getElementById('rec-del').textContent = formatBDT(order.delivery);
+      document.getElementById('rec-total').textContent = formatBDT(order.total);
+
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateAdminViewState();
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value;
+
+      if (user === state.settings.adminUser && pass === state.settings.adminPass) {
+        state.isAdminLoggedIn = true;
+        document.getElementById('login-error-msg').classList.add('hidden');
+        updateAdminViewState();
+        renderAdminProducts();
+        renderAdminOrders();
+        showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
+      } else {
+        document.getElementById('login-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      state.isAdminLoggedIn = false;
+      document.getElementById('admin-pass-input').value = '';
+      updateAdminViewState();
+      showToast('লগআউট সম্পন্ন হয়েছে');
+    }
+
+    function updateAdminViewState() {
+      const loginView = document.getElementById('admin-login-view');
+      const dashView = document.getElementById('admin-dashboard-view');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+      const navLabel = document.getElementById('admin-btn-label');
+
+      if (state.isAdminLoggedIn) {
+        loginView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        navLabel.textContent = 'অ্যাডমিন প্যানেল';
+        renderAdminProducts();
+        renderAdminOrders();
+      } else {
+        loginView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        navLabel.textContent = 'অ্যাডমিন লগইন';
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      ['products', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold text-slate-600 hover:text-[#14294A]';
+      });
+
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-[#0D5C9A] border-t border-l border-r border-slate-200';
+    }
+
+    let currentUploadedImageData = '';
+
+    function handleGalleryImageSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentUploadedImageData = e.target.result;
+        const imgEl = document.getElementById('prod-image-preview');
+        const placeholderEl = document.getElementById('prod-preview-placeholder');
+        imgEl.src = currentUploadedImageData;
+        imgEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductFromAdmin(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const price = Number(document.getElementById('prod-price').value);
+      const desc = document.getElementById('prod-desc').value.trim();
+
+      let finalImage = currentUploadedImageData;
+      if (!finalImage && editId) {
+        const existing = state.products.find(p => p.id === editId);
+        if (existing) finalImage = existing.image;
+      }
+      if (!finalImage) {
+        finalImage = makeCategorySvg(category, name, '#0D5C9A');
+      }
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.products[idx] = { id: editId, name, category, price, desc, image: finalImage };
+          showToast('পণ্য আপডেট করা হয়েছে');
+        }
+      } else {
+        const newProd = {
+          id: 'p-' + Date.now(),
+          name,
+          category,
+          price,
+          desc,
+          image: finalImage
+        };
+        state.products.unshift(newProd);
+        showToast('নতুন পণ্য যুক্ত হয়েছে');
+      }
+
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      resetAdminProductForm();
+    }
+
+    function editProductInAdmin(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById('edit-prod-id').value = prod.id;
+      document.getElementById('prod-name').value = prod.name;
+      document.getElementById('prod-category').value = prod.category;
+      document.getElementById('prod-price').value = prod.price;
+      document.getElementById('prod-desc').value = prod.desc;
+
+      currentUploadedImageData = prod.image;
+      const imgEl = document.getElementById('prod-image-preview');
+      const placeholderEl = document.getElementById('prod-preview-placeholder');
+      imgEl.src = prod.image;
+      imgEl.classList.remove('hidden');
+      placeholderEl.classList.add('hidden');
+
+      document.getElementById('product-form-heading').textContent = 'পণ্য এডিট করুন';
+      document.getElementById('save-prod-btn').textContent = 'আপডেট সংরক্ষণ করুন';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function deleteProductInAdmin(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      showToast('পণ্য মুছে ফেলা হয়েছে');
+    }
+
+    function resetAdminProductForm() {
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('edit-prod-id').value = '';
+      currentUploadedImageData = '';
+      document.getElementById('prod-image-preview').src = '';
+      document.getElementById('prod-image-preview').classList.add('hidden');
+      document.getElementById('prod-preview-placeholder').classList.remove('hidden');
+      document.getElementById('product-form-heading').textContent = 'নতুন পণ্য যোগ করুন (গ্যালারি থেকে ছবিসহ)';
+      document.getElementById('save-prod-btn').textContent = 'পণ্য সংরক্ষণ করুন';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function resetDefaultCatalog() {
+      state.products = [...DEFAULT_PRODUCTS];
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      showToast('ডিফল্ট পণ্য তালিকা রিসেট করা হয়েছে');
+    }
+
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-products-list');
+      container.innerHTML = state.products.map(p => `
+        <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <img src="${p.image}" alt="${p.name}" class="w-14 h-14 rounded-lg object-contain bg-slate-50 border border-slate-100 p-1 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h5 class="text-sm font-bold text-[#14294A] truncate">${p.name}</h5>
+            <p class="text-xs text-slate-500">${getCategoryLabel(p.category)} • <strong class="text-[#0D5C9A]">${formatBDT(p.price)}</strong></p>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button onclick="editProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded-md bg-sky-50 text-[#0D5C9A] hover:bg-sky-100 text-xs font-bold">এডিট</button>
+            <button onclick="deleteProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">ডিলিট</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrders() {
+      document.getElementById('admin-order-count').textContent = state.orders.length;
+      const container = document.getElementById('admin-orders-list');
+
+      if (state.orders.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 bg-slate-50 p-6 rounded-xl text-center border border-slate-200">এখনও কোনো অর্ডার আসেনি।</p>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map((ord, index) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div>
+              <span class="font-extrabold text-[#14294A] text-sm">${ord.id}</span>
+              <span class="text-xs text-slate-400 ml-2">${ord.date}</span>
+            </div>
+            <select onchange="updateOrderStatus(${index}, this.value)" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50">
+              <option value="নতুন অর্ডার" ${ord.status === 'নতুন অর্ডার' ? 'selected' : ''}>নতুন অর্ডার</option>
+              <option value="কনফার্মড" ${ord.status === 'কনফার্মড' ? 'selected' : ''}>কনফার্মড</option>
+              <option value="ডেলিভারড" ${ord.status === 'ডেলিভারড' ? 'selected' : ''}>ডেলিভারড</option>
+              <option value="বাতিল" ${ord.status === 'বাতিল' ? 'selected' : ''}>বাতিল</option>
+            </select>
+          </div>
+          <div class="text-xs text-slate-700 space-y-0.5">
+            <p><strong>ক্রেতা:</strong> ${ord.customer.name} (${ord.customer.phone})</p>
+            <p><strong>ঠিকানা:</strong> ${ord.customer.address} [${ord.customer.zone}]</p>
+            <p><strong>আইটেম:</strong> ${ord.items.map(i => `${i.name} ×${i.qty}`).join(', ')}</p>
+          </div>
+          <div class="text-right text-sm font-extrabold text-[#0D5C9A]">
+            মোট (COD): ${formatBDT(ord.total)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(index, newStatus) {
+      if (!state.orders[index]) return;
+      state.orders[index].status = newStatus;
+      saveState();
+      showToast(`অর্ডার স্ট্যাটাস "${newStatus}" করা হয়েছে`);
+    }
+
+    function saveSiteSettings(e) {
+      e.preventDefault();
+      state.settings.brandName = document.getElementById('set-brand-name').value.trim() || 'Alpona Motors';
+      state.settings.address = document.getElementById('set-address').value.trim();
+      state.settings.rates.khulna = Number(document.getElementById('set-rate-khulna').value) || 0;
+      state.settings.rates.other = Number(document.getElementById('set-rate-other').value) || 0;
+
+      const newPass = document.getElementById('set-admin-pass').value.trim();
+      if (newPass) {
+        state.settings.adminPass = newPass;
+        document.getElementById('set-admin-pass').value = '';
+      }
+
+      saveState();
+      applySettingsUI();
+      updateCartSummary();
+      showToast('সেটিংস সফলভাবে সংরক্ষিত হয়েছে');
+    }
+
+    // Initialize Application
+    loadState();
+    applySettingsUI();
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
